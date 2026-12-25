@@ -1,97 +1,64 @@
 ---
 name: docs-init
-version: 1.0.0
+version: 2.0.0
 description: >
-  Install and initialize the hp_docs documentation package in any project from scratch.
-  Detects whether the HullPerse/hp_docs skills are already installed, installs them via
-  npx/bunx/pnpm dlx (git clone as fallback), verifies the installation, then hands off to
-  the first-run flow which asks all initialization questions. Use when the user says
-  "install hp_docs", "install ai-docs", "set up docs", "инициализируй документацию", "подключи доки", or
-  when .agents/skills/ contains hp-docs but the project root has no AGENTS.md and no .docs/.
+  Install and initialize hp_docs v2 skills in a HullPerse project. Installs the 13 bundled
+  skills, verifies them, then hands off to the hp-docs skill and the @hullperse/hp-docs CLI.
+  Use when the user says "install hp_docs", "поставь hp_docs", "настрой доки", or when
+  .agents/skills/ contains hp-docs but the project has no AGENTS.md or .docs/.
 ---
 
 # Docs Init
 
-Installs the hp_docs package into a project and initializes its documentation. End state: skills discoverable in `.agents/skills/`, root `AGENTS.md` present, full `.docs/` generated with real project data and all initialization questions answered.
+Installs the hp_docs skills and starts initialization. The CLI owns all questions, templates and files; this skill must not duplicate them.
 
-This skill handles installation only. The questions about documentation language, package manager, lint preset, design preset, product spec, backend logging, the security profile, and optional utility templates belong to the first-run flow - never ask them here.
-
-## Step 1: Detect the installation state
-
-Check, in order:
+## Step 1: Detect state
 
 1. `.agents/skills/hp-docs/SKILL.md` exists -> skills are installed; go to step 3.
-2. Nothing installed:
-   a. `node` available (`node --version`) -> go to step 2.
-   b. No node/npm/bun/pnpm on the machine -> go to step 2 fallback.
-3. Root `AGENTS.md` AND `.docs/` both exist -> this project is already initialized; do not run this skill. Suggest `docs-onboard` instead.
+2. Neither `AGENTS.md` nor `.docs/` exists -> continue with installation.
+3. `AGENTS.md` and `.docs/` both exist -> project is initialized; suggest `docs-onboard` and stop.
 
-If `.docs/` exists but is partial (placeholders) - do not overwrite anything; suggest completing via the first-run flow directly.
+## Step 2: Install skills
 
-## Step 2: Install
-
-Ask one question: which runner to use?
-
-- npx `(recommended)` - ships with Node.js
-- bunx - if the machine uses Bun
-- pnpm dlx - if the machine uses pnpm
-
-Then execute from the project root:
+Use the runner available in the project. For a HullPerse project Bun is normally present.
 
 ```bash
-<runner> skills add HullPerse/hp_docs --skill '*' -y
+bunx skills add HullPerse/hp_docs --skill '*' -y
 ```
 
-Notes:
-
-- The install targets `.agents/skills/` by default - the universal directory read by OpenCode, Codex, Cursor, Amp, Gemini CLI, Copilot and most other agents. For non-standard agent targets mention the `-a <agent>` flag of the CLI instead of guessing.
-- On Windows, symlink creation may fail without Developer Mode. If the command errors on symlinks, re-run with `--copy`.
-- The CLI installs a snapshot of the repository's default branch at the moment of running. It does not auto-update.
-
-### Fallback without node
-
-No JS runtime available:
-
-```bash
-git clone https://github.com/HullPerse/hp_docs /tmp/hp_docs
-mkdir -p .agents/skills
-cp -r /tmp/hp_docs/skills/* .agents/skills/
-rm -rf /tmp/hp_docs
-```
-
-On Windows use PowerShell equivalents with explicit UTF-8-safe copy operations (Copy-Item is byte-exact and safe).
+If symlinks fail on Windows, add `--copy`. If no JS runtime exists, clone the repository and copy `skills/*` into `.agents/skills/`.
 
 ## Step 3: Verify
 
-Before continuing, confirm:
+Confirm all 13 skills are present and each `SKILL.md` has `name` and `description` frontmatter:
 
-1. `.agents/skills/hp-docs/templates/` directory exists and contains template files.
-2. All fourteen skills present: `hp-docs`, `deslop`, `scandinavian-design`, `docs-refactor`, `docs-onboard`, `test-architect`, `test-reviewer`, `security-audit`, `project-documentation`, `docs-init`, `hp-docs-update`, `review-audit`, `code-cleanup`, `deep-performance`.
-3. Every installed `SKILL.md` has YAML frontmatter with `name` and `description`.
+`hp-docs`, `deslop`, `docs-refactor`, `docs-onboard`, `docs-init`, `hp-docs-update`, `test-architect`, `test-reviewer`, `security-audit`, `project-documentation`, `review-audit`, `code-cleanup`, `deep-performance`.
 
-Any miss - report what is broken and stop; a broken install must not bootstrap half-initialized docs.
+`scandinavian-design` is intentionally absent in v2. If the install is broken, report it and stop.
 
-## Step 4: Hand off to first-run
+## Step 4: Initialize through the CLI
 
-Read the installed files and execute the full first-run flow from them:
+Read `.agents/skills/hp-docs/SKILL.md` and follow its agent flow. The CLI command is:
 
-- `.agents/skills/hp-docs/SKILL.md` - the master flow description;
-- `.agents/skills/hp-docs/templates/first-run.md` - the step-by-step procedure.
+```bash
+bunx @hullperse/hp-docs init --dry-run --json
+```
 
-From this point the docs-init skill is done: first-run performs the MCP check, project scan, asks the eight initialization questions in one batch, generates `AGENTS.md` + `.docs/` from templates, runs the health check. Do not duplicate or pre-answer its questions here.
+or `create` for a new project. Ask only for missing decisions through the agent question tool, then run the CLI with the chosen flags. Do not ask the old v1 initialization questions (documentation language, package manager, lint preset, design preset, product spec, backend logging, security profile, utility multiselect): they no longer exist in v2.
 
 ## Step 5: Report
 
-Finish with:
+Report:
 
-- what was installed (method, runner, target directory);
-- what was created during initialization (file tree);
-- how to update later: `<runner> skills update hp-docs` (or reinstall for a pinned version via a tag tree URL: `<runner> skills add https://github.com/HullPerse/hp_docs/tree/<tag>/skills`); after the skill update, run the `hp-docs-update` skill to migrate the generated `.docs/` files to the new template;
-- next concrete action for the user.
+- installation method and target;
+- that all 13 skills were verified;
+- what the CLI wrote or why it refused;
+- next steps reported by the CLI;
+- how to update skills later (`bunx skills update hp-docs`).
 
 ## Rules
 
-- Never modify files inside `.agents/skills/` after installation: they are managed by the CLI and will be overwritten on update.
-- Never copy templates into the project manually before the first-run flow asks its questions: generation happens inside that flow, in the chosen language and presets.
-- If the user wants a specific version, pin it via the tag tree URL instead of installing main.
-- Installation commands download code from GitHub - state this plainly before running them.
+- Do not modify files under `.agents/skills/` that the skills CLI manages.
+- Installation commands access GitHub; state that before running them.
+- Never copy templates by hand. Use the CLI.
+- v2 supports only the HullPerse stack.

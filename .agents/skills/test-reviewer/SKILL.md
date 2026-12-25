@@ -10,7 +10,7 @@ Use this skill after tests are written or when auditing an existing test suite. 
 
 ## Rules
 
-- Read `.docs/TESTING.md`, agent rules, decisions, module README, package manifest, test configuration, implementation, and tests before judging the suite.
+- Read `.docs/TESTING.md`, agent rules, decisions, module README, package manifest, test configuration, implementation, and tests before judging the suite. Respect the testing policy: missing unapproved tests are not automatically findings, while verification claims without evidence are.
 - Do not modify source, tests, ordinary docs, or production configuration.
 - Do not claim a command ran without its output.
 - Treat compilation and line coverage as insufficient evidence of correctness.
@@ -46,7 +46,7 @@ Use this skill after tests are written or when auditing an existing test suite. 
 
 ## Findings
 
-Classify findings as Blocker, Critical, High, Medium, Low, Gap, Optimization, or Cleanup. Every actionable finding includes severity, category, evidence, location, user impact, technical impact, reproducibility, required verification, and remediation options. Use the existing `.docs/REVIEWER.md` issue format when creating a review file.
+Classify findings as Blocker, Critical, High, Medium, Low, Gap, Optimization, or Cleanup. Every actionable finding includes severity, category, evidence, location, user impact, technical impact, reproducibility, required verification, and remediation options. Follow `.docs/reviews/README.md` when creating a review file in a v2 project.
 
 Do not mark a test as weak because it is short. Mark it weak only when its assertion cannot detect a meaningful regression or its isolation invalidates the result.
 

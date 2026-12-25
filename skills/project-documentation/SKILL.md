@@ -19,14 +19,14 @@ Generates product documentation (README sections, guides, API reference, recipes
 
 Read before generating anything:
 
-- `.docs/DECISIONS.md`, `.docs/features/*.md`, `product-spec.md` - what exists and why;
+- `.docs/DECISIONS.md` plus the relevant `.docs/decisions/*.md` files, optional feature notes - what exists and why;
 - `.docs/SECURITY.md` - capability budget and security implications per feature;
-- `.docs/TESTING.md` - where behavior evidence lives; test files prove documented behavior;
+- `.docs/TESTING.md` - the testing policy and where behavior evidence lives; existing tests and executed checks prove documented behavior, not assumptions;
 - `.docs/DEVELOPMENT.md` - conventions the documentation text must follow;
 - public exports of the source tree (entry points, exported symbols, configuration types);
 - benchmark result artifacts (`benchmarks/results/*.json` or equivalent) - the only allowed source of numbers.
 
-If `DOCUMENTATION_SPEC.md` exists at the project root, it is the completeness contract; generate against it. If it does not exist, propose creating one from the bundled template before generating.
+If `DOCUMENTATION_SPEC.md` exists at the project root, it is the completeness contract; generate against it. If it does not exist, propose creating one from `DOCUMENTATION_SPEC.md` in the hp_docs repository before generating.
 
 ## Workflow
 
@@ -34,7 +34,7 @@ If `DOCUMENTATION_SPEC.md` exists at the project root, it is the completeness co
 
 Build an in-memory manifest of everything documentable:
 
-- features (from feature files, product spec, changelog);
+- features (from feature notes, decisions, changelog);
 - public API entries (from exports, typed signatures);
 - executable example candidates (existing examples, snippets in tests);
 - benchmark records (result files with environment metadata).
@@ -116,7 +116,7 @@ Stack-adaptive: pick per detected toolchain, mark `(recommended)` only with just
 
 ## Constraints
 
-- Read-only toward `.docs/`: this skill consumes contracts, it does not rewrite them; corrections flow back through the normal disposition gate.
+- Read-only toward `.docs/`: this skill consumes contracts and does not rewrite them; corrections go to the relevant `.docs/decisions/*.md` domain through the normal decision flow.
 - Generated docs live where the project keeps them (`docs/`, README); they are consumers of project knowledge, alongside any site.
 - Anti-slop applies fully to generated prose: no filler intros, no invented specifics, ASCII punctuation per project rules.
-- Update `.docs/DECISIONS.md` when generation revealed contradictions that needed user decisions.
+- Record user decisions about contradictions in the relevant `.docs/decisions/*.md` domain.

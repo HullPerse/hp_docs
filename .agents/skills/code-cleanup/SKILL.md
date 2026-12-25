@@ -45,11 +45,11 @@ Cleanup edits code. It must leave evidence that behavior is unchanged.
 
 ## Preconditions
 
-- `.docs/` exists and is filled (no `{{...}}` placeholders). Otherwise run the
-  `hp-docs` first-run flow first.
-- Read root `AGENTS.md`, `.docs/AGENT_PROMPT.md`, `.docs/DEVELOPMENT.md`
-  (including "Error handling (Result helpers)" and the anti-slop rules),
-  `.docs/CHECKLIST.md`, and `.docs/DECISIONS.md` before touching anything.
+- `.docs/` exists and follows the v2 structure. Otherwise initialize with the
+  `hp-docs` skill and CLI first.
+- Read root `AGENTS.md`, `.docs/DEVELOPMENT.md` (including error handling and
+  the anti-slop rules), `.docs/DECISIONS.md` plus relevant
+  `.docs/decisions/*.md`, and `.docs/TESTING.md` before touching anything.
 - A working typecheck, lint, and test command exist. Without a way to prove
   behavior unchanged, cleanup is unsafe; say so and stop.
 
@@ -92,8 +92,8 @@ test was asserting the cruft; decide which, do not paper over it.
 ### 6. Report
 
 List every changed site, the variant used, and the before/after command output.
-Record the decision in `.docs/DECISIONS.md` when the change alters a convention
-or removes a public symbol. List every non-mechanical finding as an open item
+Record the decision in the relevant `.docs/decisions/*.md` domain when the change
+alters a convention or removes a public symbol. List every non-mechanical finding as an open item
 (see "Findings that are not cleanup").
 
 ## First case: try/catch/finally to Result helpers
@@ -195,8 +195,8 @@ a silent TODO or a silent half-fix.
 
 The cleanup is done only when:
 
-- baseline and post-change typecheck, lint, and test output are both reported;
+- baseline and post-change typecheck, lint and existing-check output are both reported;
 - every changed site names its cleanup kind and the variant used;
 - nothing ambiguous was deleted silently - open questions are listed;
 - non-mechanical findings are routed, not fixed in place;
-- `.docs/DECISIONS.md` records any removed public symbol or changed convention.
+- The relevant `.docs/decisions/*.md` file records any removed public symbol or changed convention.

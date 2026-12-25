@@ -2,6 +2,29 @@
 
 All notable changes to the documentation template and skills. Keep a Changelog format; semantic versioning: major - breaking contract changes, minor - new rules/files/skills, patch - wording and fixes.
 
+## [2.0.0] - 2026-12-25
+
+### Breaking
+
+- hp_docs v2 is opinionated and HullPerse-only. Universal multi-stack templates, initialization questions and the `scandinavian-design` skill are removed.
+- Documentation moves to the compact Risovach model: `AGENTS.md`, `.docs/DEVELOPMENT.md`, `TESTING.md`, `SECURITY.md`, optional `DESIGN.md` and `PERFORMANCE.md`, plus domain decisions. `AGENT_PROMPT.md`, `CHECKLIST.md`, `REVIEWER.md`, `ROADMAP.md`, mandatory disposition gate and append-only journal are retired.
+- Testing policy defaults to no new tests; only server tests may be written with explicit approval.
+- v1 projects are not migrated automatically and remain on the `v1.10.0` tag.
+
+### Added
+
+- Bun CLI package `@hullperse/hp-docs` with `create` and `init`, compact and split layouts, optional web/API/database/WASM/hp-utils layers, interactive and flag-driven flows, `--dry-run`, `--json`, `--force`, `--install`.
+- Canonical template tree under `templates/`; skills contain prompts only and invoke the CLI.
+- Copied HullPerse lint preset in `templates/rules/` (oxlint, react-doctor, query, shadcn, stylistic and custom project plugin) with layout-aware options.
+- Generated minimal runnable starters: React + TanStack Router/Query + Tailwind, Elysia API, optional Drizzle/SQLite schema, optional Rust workspace, optional local `@hullperse/hp_utils` starter package.
+- Verification scripts: `scripts/sync-skills.ts`, `scripts/verify.ts`; CI runs typecheck, skill checks, mirror freshness and smoke generation.
+
+### Removed
+
+- Bundled template copies inside `skills/hp-docs`.
+- `scandinavian-design` skill and v1 design presets.
+- Generic Python/Go/non-HullPerse adaptation and v1 update/migration flow.
+
 ## [1.10.0] - 2026-10-20
 
 ### Added

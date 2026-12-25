@@ -1,44 +1,52 @@
-# {{PROJECT_NAME}} agent rules
+# hp_docs agent contract
 
-Full agent rules live in `.docs/`. Read them before working.
+hp_docs v2 is the opinionated HullPerse documentation, lint and scaffolding package. It ships a Bun CLI, canonical templates, and 13 agent skills. It supports only the HullPerse stack.
 
-## Mandatory
+## Read before work
 
-1. Read `.docs/AGENT_PROMPT.md` - the session contract (audit before code, response format).
-2. Read `.docs/DEVELOPMENT.md` - conventions, anti-slop rules, accepted decisions.
-3. Read `.docs/DESIGN.md` before any UI/UX work.
-4. Read `.docs/CHECKLIST.md` before implementation and review.
-5. Analyze `.docs/DECISIONS.md` at the start of every task and again before any question (the answer or constraint may already be recorded). After every significant decision or behavior change, append an entry to `.docs/DECISIONS.md` before finishing the task.
-6. Read `.docs/TESTING.md` before writing or reviewing tests.
-7. Read `.docs/SECURITY.md` before work touching trust boundaries, dependencies, secrets, or published packages.
-8. Read module README and package.json before working in the respective directory.
-9. If `product-spec.md` exists in the root - it is the source of truth for the feature set; read it before dispositioning new features.
-10. Use `.docs/agents-audit.prompt.md` to verify that agent rules are not stale and still match the code.
+- Read this file and the task-relevant sections of [DEVELOPMENT](.docs/DEVELOPMENT.md).
+- Consult [DECISIONS](.docs/DECISIONS.md) and the relevant domain file under `.docs/decisions/`.
+- Read [TESTING](.docs/TESTING.md) before verification and when considering tests.
+- Read [SECURITY](.docs/SECURITY.md) before work touching file writes, generated code, dependencies or scripts.
+- Inspect relevant source, templates, skills, scripts and installed dependency versions. Official API documentation and installed types ground uncertain library claims.
+- Latest explicit user instruction takes precedence, followed by this contract, specialized rules and accepted decisions. Code shows current behavior. A material conflict requires clarification.
 
-## Key rules
+## Work and questions
 
-- **Audit first, code second.** Find problems before implementing anything; classify findings (Blocker/Risk/Gap/Optimization/Clear); stop and ask on a Blocker.
-- **Clarify what you did not fully understand.** If the goal, boundaries, or expected outcome of a task are unclear, restate your interpretation in one sentence and ask before implementing. Never guess where a misunderstanding would lead to wrong scope.
-- **Ask questions to avoid doing harm.** Do not assume on contested decisions. But never ask questions that documentation or code already answer.
-- **Do not rubber-stamp bad ideas.** If a request or solution is truly unnecessary, harmful, contradicts the product, creates unjustified complexity, or leads to bad architecture, the agent must say so directly and argue for a better option. Harsh language about an idea or a decision is allowed, always with concrete explanation: what exactly is bad, why, what the consequences are, what to do instead, and what would change the verdict. Never demean the user as a person and never substitute proof-based analysis with personal insults.
-- **Write questions in plain language.** Labels and descriptions must be short, concrete, and free of marketing filler. No stray foreign phrases, no pseudo-technical jargon, nothing hiding the absence of thought behind words like "scope", "pipeline", "seamless". Keep a technical term only when it carries meaning, and explain it plainly.
-- **Chat answers are terse.** Result first, no polite filler, short sentences. Ordinary turns deliver only the most important content and stop there; oversized dumps and full-file pastes only on request. When recommending an action, mark the single recommended one `(recommended)` with its reason. Task reports keep the mandatory structure; brevity never hides a decision or a verification result.
-- **Write feature files almost like plain text.** In `.docs/features/*.md` use short headings only to separate categories. Every idea must include: idea, comment, pros, cons. If an idea is contested or weak, add alternatives. No heavy formatting, decorative tables, or deep nesting without benefit. Add old/new code examples only when they help understanding; put each example in a plain fenced block.
-- **Mark recommendations.** When proposing options, mark the recommended one `(recommended)` and explain why. Do not add `(recommended)` when options are equivalent.
-- **Feature disposition is mandatory.** Before implementing each new feature or significant change, the agent asks two decisions: implement now / defer / reject, and where to document - existing `.docs/features/*.md`, a new `.docs/features/<slug>.md`, or only `.docs/DECISIONS.md`. For a small bug fix or a change without separate feature documentation, state this explicitly.
-- **"You decide" = delegation.** The agent may pick a justified `(recommended)` option and record the delegated ownership.
-- **DECISIONS.md is mandatory.** The agent analyzes `.docs/DECISIONS.md` before audit and implementation, treats it as a source of truth, and appends every significant product, UX, architecture, or technical decision plus every behavior fix. Never finish a task with such a change left unlogged.
-- **Read by section.** Build a heading index, then read the sections the task touches; `DECISIONS.md` is a tail plus a topic search, never a full read. Repo-wide questions are answered by one search or script that prints counts and paths, not by loading files into context; finding sets over about 40 lines go to `.docs/reviews/`.
-- **Agents run in parallel.** Other sessions may commit while you work. Sync four times: on start (check the working tree for foreign changes), before questions (re-check the DECISIONS.md tail), before writes (re-read target files loaded earlier), on finish (append decisions and list changed files first). Full protocol: `.docs/AGENT_PROMPT.md`, "Parallel sessions".
-- **Check packages first.** Before implementing a non-trivial task, inspect installed dependencies, their versions, existing usage sites, and documentation. If no ready-made solution exists in the project, propose several modern candidate packages with trade-offs and a recommendation instead of writing a replacement from scratch or adding a dependency silently.
-- **Testing is behavior-first.** Read `.docs/TESTING.md`, define the public contract before tests, run every testing axis, and record covered, not applicable, deferred, or unavailable results. Existing suites are migrated from a baseline; they are not rewritten blindly.
-- **Security is always on.** Report security problems whenever found, even outside the task scope: undeclared outbound channels and exposed live secrets are Blockers. The contract lives in `.docs/SECURITY.md`.
-- **Resource lifecycle.** Any change that acquires listeners, timers, subscriptions, observers, streams, handles, workers, or grows a cache needs a release path and a growth policy; the final report carries the lifecycle findings and their evidence. A resource existing is not a defect; a missing lifecycle, unbounded growth, or measured degradation is. Full checklist: `review-audit` skill, "Resource lifecycle checklist".
+- Audit before editing. Search for existing equivalents by concept and reuse them. Identify behavior, entry points, state ownership and affected boundaries. Scale the audit and plan to complexity.
+- Ask necessary questions through the agent question tool. Mark justified choices `(recommended)` and explain the consequences briefly. Never ask for facts the repository or CLI already answers.
+- Challenge a harmful or overcomplicated idea with concrete reasons and a simpler option. Prefer the smallest complete change, existing code, standard APIs and installed libraries.
+- Keep scope focused. Re-read files before editing if another session may have changed them. Preserve unrelated work.
+- Update docs when a durable contract, command or design changes. Ordinary fixes and verification logs belong in Git or the task report.
 
-## First run
+## Hard rules
 
-If `.docs/` contains `{{...}}` placeholders - this is the first run. Read `first-run.md` and execute it: fill the templates, then offer a deep analysis of the existing project or initialization of a new one. All strict rules apply during the first run as well.
+- **hp_docs v2 is HullPerse-only.** Do not reintroduce universal multi-stack adaptation, design presets or the removed `scandinavian-design` skill.
+- **Templates are canonical in `templates/`.** Skills contain prompts only; never copy template files back into `skills/`. The CLI reads `templates/` and copies `skills/` into generated projects. `.agents/skills/` is a generated mirror updated by `scripts/sync-skills.ts`.
+- **The CLI owns questions and generation.** Skills call the CLI; do not duplicate option lists, template content or file layout in skills.
+- **Do not modify Risovach** while working on hp_docs. It is a reference product, not part of this package.
+- Follow the naming, typing and code-style rules in [DEVELOPMENT](.docs/DEVELOPMENT.md).
+- Keep the CLI dependency-free at runtime. It uses Bun and Node built-ins only; generated project dependencies live in templates, not in the CLI package.
+- Preserve safe file handling: dry-run must not write, conflicts block writes unless the user explicitly passes `--force`, and existing projects are never edited outside planned files.
+- Do not add tests by default. Only server tests may be proposed and written with explicit approval; for this package prefer `bun run verify` smoke checks and real generated-fixture checks. See [TESTING](.docs/TESTING.md).
+- Do not commit, stage, push or rewrite history without explicit instruction. The user commits personally.
 
-## Available tools
+## Verification
 
-At session start the agent must list available MCP servers and tools, and use them whenever the task matches: library docs via context7 before answering from memory, browser tools for UI verification. Full rule: `.docs/AGENT_PROMPT.md`, section "Available tools". Do not overuse calls.
+Run checks relevant to the change:
+
+| Command | Purpose |
+| --- | --- |
+| `bun run hp-docs -- --help` | Check CLI entry point |
+| `bun run typecheck` | TypeScript check for CLI and scripts |
+| `bun run verify` | Structural smoke test of generation and init |
+| `bun scripts/sync-skills.ts` | Refresh/verify `.agents/skills` mirror |
+| generated fixture: `bun install && bun run lint && bun run build` | Prove generated compact/split templates still work |
+
+Documentation-only changes need path, link, placeholder and scope checks, not a generated-project install.
+
+## Reports and Git
+
+- Reply in the user's language. Files and docs are English; UI copy follows the product language. Give the result first with concise facts and limitations.
+- Comparisons and changes use a BEFORE/AFTER table with real values or observed facts. Unmeasured values are marked as such. Include actual commands and outcomes for checks run.
+- Project skills live in `.agents/skills/`. Use `docs-onboard`, `review-audit`, `docs-refactor`, `security-audit`, `code-cleanup`, `deep-performance` and `deslop` when their scope matches. Test skills are subordinate to [TESTING](.docs/TESTING.md).

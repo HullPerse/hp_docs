@@ -1,0 +1,45 @@
+{
+  "name": "@hullperse/hp-docs",
+  "version": "2.0.0",
+  "description": "Opinionated HullPerse documentation, lint rules and project scaffolding for Bun/TypeScript projects",
+  "type": "module",
+  "bin": {
+    "hp-docs": "./cli/index.ts"
+  },
+  "files": [
+    "cli",
+    "templates",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "hp-docs": "bun cli/index.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "verify": "bun scripts/verify.ts",
+    "sync:skills": "bun scripts/sync-skills.ts"
+  },
+  "keywords": [
+    "hullperse",
+    "docs",
+    "documentation",
+    "template",
+    "lint",
+    "scaffold",
+    "agent",
+    "skills"
+  ],
+  "author": "HullPerse",
+  "license": "Unlicense",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HullPerse/hp_docs.git"
+  },
+  "engines": {
+    "bun": ">=1.5.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "typescript": "^7.1.2"
+  }
+}

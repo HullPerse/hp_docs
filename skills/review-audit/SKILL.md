@@ -18,8 +18,8 @@ A general read-only audit. It answers "what is wrong and what to do next" for an
 
 ## Preconditions
 
-- `.docs/` exists and is filled (no `{{...}}` placeholders). Otherwise run the `hp-docs` first-run flow first.
-- Read before auditing: root `AGENTS.md`, `.docs/AGENT_PROMPT.md`, `.docs/DEVELOPMENT.md` (typing rules, data-flow model), `.docs/DECISIONS.md` (accepted constraints first), `.docs/TESTING.md` and `.docs/SECURITY.md` for the test/security spot-checks, `.docs/DESIGN.md` for UI scopes, `.docs/CHECKLIST.md`.
+- `.docs/` exists and follows the v2 structure. Otherwise initialize with `hp-docs` and the CLI first.
+- Read before auditing: root `AGENTS.md`, `.docs/DEVELOPMENT.md`, `.docs/DECISIONS.md` plus relevant `.docs/decisions/*.md`, `.docs/TESTING.md`, `.docs/SECURITY.md`, `.docs/DESIGN.md` for UI scopes and `.docs/PERFORMANCE.md` for hot paths.
 - List available MCP tools and keep the list. Use the documentation tool for library claims before judging them.
 - Quick rule-freshness check: a rule contradicted by the actual code everywhere is a stale-rule finding, not a code finding. Flag it and ask; never audit against a stale rule silently.
 
@@ -35,7 +35,7 @@ Run each axis as a scripted sweep: one search or count command per axis, and the
 
 | Axis | What is checked |
 | --- | --- |
-| File organization | Naming (casing, suffixes), directory boundaries (`types/`, `lib/`, `config/`, `hooks/`, `api/` or project equivalents), local code outside pinned locations |
+| File organization | Lowercase dot-suffix naming from DEVELOPMENT.md, directory boundaries (`types/`, `lib/`, `config/`, `hooks/`, `api/` or package equivalents), declarations outside the shared types directory |
 | Typing | Project language rules from DEVELOPMENT.md (TS any/unknown, Rust unsafe, Python Any, Go error values); for TypeScript also the type-usage checklist below: duplicated shapes, non-exhaustive unions, `Record<string>` with known keys, consumer-less utility types |
 | Data flow | Fixed model: query rules or background tasks; no duplicated manual state |
 | State | Single source of truth, no duplication between stores |
@@ -43,7 +43,7 @@ Run each axis as a scripted sweep: one search or count command per axis, and the
 | Over-engineering (ponytail lens) | Speculative abstractions, interfaces with one implementation, factories for one product, config for values that never change, reimplemented stdlib/native/installed solutions, missing `ponytail:` ceiling markers on deliberate simplifications |
 | Duplication | Semantic duplicates by concept (synonyms, related terms, similar shapes), not only by name; each hit names files, symbols, and the actual problem, no refactor sketch |
 | Security spot-check | Actual outbound calls (network, child processes, filesystem writes, env reads, lifecycle scripts) against the SECURITY.md capability budget; secrets hygiene; undeclared channels are Blocker findings |
-| Tests spot-check | Behavior contract present, domain rules covered, integration at real boundaries, no mocks of the system under test, no sleep-based sync |
+| Tests spot-check | Existing tests match the testing policy: no unrequested new test files, real behavior at real boundaries, no mock-echo or sleep-based sync, verification evidence reported honestly |
 | Resource lifecycle | Every acquired listener, timer, subscription, observer, stream, handle, worker, and native object has a release path on success, failure, cancel, unmount, and shutdown; caches, queues, and maps have a growth policy; no duplicate acquisition; a suspected leak names the retention path |
 | Deslop | Comment-parrots, debug logs, dead code, placeholder data, em/en dashes, word-tag hits in touched texts |
 
@@ -104,13 +104,13 @@ Then findings, each with exact evidence (`file:line`), classified as Blocker, Ri
 Group findings into packages (by axis or by user scope) and ask a disposition for each separately:
 
 - **fix now** - handed to `docs-refactor` as an approved package in a follow-up task, never executed inside this audit;
-- **defer** - recorded as a feature file with return conditions;
-- **reject** - recorded in DECISIONS.md with a reason.
+- **defer** - recorded in the relevant `.docs/decisions/*.md` file with a return condition (an optional feature note may hold detail);
+- **reject** - recorded in the relevant `.docs/decisions/*.md` file with a reason.
 
 One disposition covers one coherent package. Never mix packages.
 
 ## Constraints
 
-- Read-only: no source edits, no `.docs/` edits, no DECISIONS.md entries from the audit itself. Dispositions chosen by the user are recorded by the follow-up task, not here.
+- Read-only: no source edits, no `.docs/` edits and no decision entries from the audit itself. Dispositions chosen by the user are recorded by the follow-up task, not here.
 - No invented numbers or claims: every finding carries evidence or an explicitly stated limitation.
 - Compact report: most important findings first, full detail only where the user asked. Mark the single recommended next action `(recommended)` only with justification.

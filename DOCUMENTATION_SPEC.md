@@ -6,7 +6,7 @@ Contract for product documentation in this project. An agent generating or updat
 
 Every claim in generated documentation traces to exactly one of:
 
-- a `.docs/` decision, feature file, or contract;
+- a `.docs/` decision, optional feature note, or contract;
 - a source location (file and symbol);
 - a test name demonstrating the behavior;
 - output of an executed command recorded at generation time.
@@ -18,7 +18,7 @@ A claim with no traceable source is removed, not softened.
 Every documented feature carries:
 
 - description: what it does in one paragraph;
-- why it exists: the problem, linked to its feature file or product-spec entry;
+- why it exists: the problem, linked to its feature note or decision entry;
 - installation / setup: real commands from package scripts;
 - basic example: minimal working code;
 - advanced example: only when a second example teaches something the first cannot;

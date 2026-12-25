@@ -65,9 +65,9 @@ A FAIL means fix and re-run the gate. Never deliver with a known FAIL.
 
 ## Scope
 
-Applies to: `.docs/**` texts, README, feature files, agent chat answers, UI copy,
-commit messages, release notes. Does not govern code architecture (see AGENT_PROMPT.md
-section on ponytail) and does not override project language rules.
+Applies to: `.docs/**` texts, README, feature notes, agent chat answers, UI copy,
+commit messages, release notes. Does not govern code architecture (see `AGENTS.md`
+and `.docs/DEVELOPMENT.md`) and does not override project language rules.
 
 ## Word tags
 

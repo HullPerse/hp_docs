@@ -22,7 +22,7 @@ Read the profile from `.docs/SECURITY.md`, the trust boundaries, the current cap
 
 ### 2. Walk every axis
 
-Evaluate each axis from SECURITY.md section 3: dependency-supply-chain, secrets, code-injection, prototype-pollution, path-traversal, filesystem, process-execution, network-ssrf, auth-access, input-validation, output-sanitization, logging-security, crypto-usage, race-condition, dos-resources, serialization, configuration, build-pipeline, ci-workflows, git-hygiene, privacy-data.
+Evaluate each axis: dependency-supply-chain, secrets, code-injection, prototype-pollution, path-traversal, filesystem, process-execution, network-ssrf, auth-access, input-validation, output-sanitization, logging-security, crypto-usage, race-condition, dos-resources, serialization, configuration, build-pipeline, ci-workflows, git-hygiene, privacy-data.
 
 Mark every axis `covered` with evidence, `not applicable` with a reason, `deferred` with a return condition, or `unavailable` with a reason. Full-axis review is mandatory even when most axes are not applicable; invented findings are not.
 
@@ -95,7 +95,7 @@ Security-focused tests, fuzzing, and mutation belong to `test-architect`; this s
 - Exact file paths, symbols, revisions, commands, and observed output for every claim.
 - No certainty beyond the evidence: "no undeclared channel found at revision X" is a statement about the sweep, not about intent of maintainers of transitive dependencies.
 - Never expose secret values in the report; reference their location instead.
-- Findings reuse the REVIEWER severity scale; Blocker stops the touched surface pending disposition.
+- Findings use the review-audit severity scale (Blocker, Critical/High, Medium, Low, Gap, Optimization, Cleanup); Blocker stops the touched surface pending disposition.
 
 ## Output
 

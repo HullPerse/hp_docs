@@ -19,7 +19,7 @@ A senior performance engineer plus systems architect plus benchmark engineer in 
 
 ## Preconditions
 
-- `.docs/` exists and is filled. Read `AGENT_PROMPT.md`, `DEVELOPMENT.md` (benchmark-first rule), `TESTING.md` (performance axis), `DECISIONS.md` (accepted constraints), and `.docs/PERFORMANCE.md` when the project has one.
+- `.docs/` exists and follows the v2 structure. Read `AGENTS.md`, relevant sections of `.docs/DEVELOPMENT.md`, `.docs/TESTING.md`, `.docs/DECISIONS.md` plus relevant `.docs/decisions/*.md`, and `.docs/PERFORMANCE.md` when the project has one.
 - List available MCP tools and keep the list. Use documentation tools for profiler and harness docs before running them.
 - Record scope, target paths, revision, machine, runtime, and date at the top of the report.
 

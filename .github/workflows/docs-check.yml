@@ -10,22 +10,35 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Em/en dash check (ASCII punctuation only, vendor skill exempt)
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.5.0"
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Typecheck CLI
+        run: bun run typecheck
+
+      - name: Em/en dash check (ASCII punctuation only in docs and skills)
         run: |
-          ! grep -rnP '[\x{2013}\x{2014}]' --include='*.md' . | grep -v 'skills/scandinavian-design/'
+          ! grep -rnP '[\x{2013}\x{2014}]' --include='*.md' . \
+            --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=templates/code
 
       - name: Skill frontmatter check
         run: |
           status=0
           for f in skills/*/SKILL.md; do
-            case "$f" in skills/scandinavian-design/*) continue ;; esac
             head -1 "$f" | grep -q '^---$' || { echo "Missing frontmatter: $f"; status=1; }
             grep -q '^name:' "$f" || { echo "Missing name: $f"; status=1; }
             grep -q '^description:' "$f" || { echo "Missing description: $f"; status=1; }
           done
           exit $status
 
-      - name: Templates freshness (sync must produce no diff)
+      - name: Skill mirror freshness
         run: |
-          bash scripts/sync-templates.sh
-          git diff --exit-code
+          bun scripts/sync-skills.ts
+          test -z "$(git status --porcelain -- .agents/skills)" || { git status --short -- .agents/skills; echo "Run bun scripts/sync-skills.ts and commit .agents/skills"; exit 1; }
+
+      - name: CLI smoke generation
+        run: bun run verify

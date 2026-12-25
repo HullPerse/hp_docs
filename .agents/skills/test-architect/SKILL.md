@@ -10,7 +10,7 @@ Use this skill when designing tests, adding tests to a feature, fixing a bug wit
 
 ## Ownership
 
-This skill owns test strategy and test implementation. It reads `.docs/TESTING.md` first when present, then the project agent rules, decisions, module README, package manifest, lockfile, source, tests, and test configuration. It does not silently change production behavior or add dependencies.
+This skill owns test strategy and test implementation. It reads `.docs/TESTING.md` first when present, then the project agent rules, decisions, module README, package manifest, lockfile, source, tests, and test configuration. It does not silently change production behavior or add dependencies. The HullPerse policy in `.docs/TESTING.md` is restrictive: do not write or add tests without explicit user approval, and only server tests are normally eligible for approval. This skill supplies the method once writing tests is approved.
 
 Use `test-reviewer` for an independent attack after implementation. The specialist names below are modes, not separate installed skills.
 

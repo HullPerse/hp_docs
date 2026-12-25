@@ -9,7 +9,7 @@ fail=0
 staged() { git diff --cached --name-only --diff-filter=ACMR | grep -E "$1" || true; }
 
 # 1. No em/en dash in staged text files
-files=$(staged '\.(md|txt|ts|tsx|js|jsx|py|rs|go)$')
+files=$(staged '\.(md|txt|ts|tsx|js|jsx|mjs|rs)$')
 if [ -n "$files" ]; then
   hits=$(echo "$files" | xargs grep -Pn '[\x{2013}\x{2014}]' 2>/dev/null || true)
   if [ -n "$hits" ]; then
