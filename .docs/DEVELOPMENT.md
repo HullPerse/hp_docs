@@ -32,7 +32,7 @@ hp_docs v2 is a Bun package with a CLI and static assets. Runtime code uses Bun 
 
 ## File naming and organization
 
-- Keep CLI modules lowercase single-concept names in `cli/` (`run.ts`, `plan.ts`, `scaffold.ts`, `context.ts`, `render.ts`, `detect.ts`, `args.ts`, `prompts.ts`, `files.ts`, `rules.ts`, `docs.ts`, `write.ts`, `types.ts`, `index.ts`).
+- Keep CLI modules lowercase single-concept names in `cli/` (`run.ts`, `plan.ts`, `scaffold.ts`, `context.ts`, `render.ts`, `detect.ts`, `args.ts`, `prompts.ts`, `menu.ts`, `files.ts`, `rules.ts`, `docs.ts`, `write.ts`, `types.ts`, `index.ts`).
 - Template files keep their destination names (for example `AGENTS.md`, `DEVELOPMENT.md`, `vite.compact.config.ts`) because the CLI maps them to target paths.
 - Skills use `skills/<name>/SKILL.md` with YAML frontmatter. No template files inside skill directories.
 - Application naming conventions generated for consumers are documented in `templates/docs/DEVELOPMENT.md` and must match the copied lint options.
@@ -56,6 +56,7 @@ hp_docs v2 is a Bun package with a CLI and static assets. Runtime code uses Bun 
 - Dry-run never calls `applyPlan`. Non-dry-run conflicts block all writes unless `--force` was explicitly passed. Create refuses non-empty directories without `--force`.
 - `init` does not edit existing `package.json` or `vite.config.ts`; the report lists those manual wiring steps instead.
 - Interactive prompts are only used when appropriate. Agent-friendly flows pass flags and `--yes`; `--json` returns a machine-readable report.
+- Interactive menus are zero-dependency ANSI lists in `cli/menu.ts`: Up/Down moves, Space toggles multi-select layers, Enter confirms, Ctrl+C cancels with exit code 130 before any write. Non-TTY output renders only the final answer line so piped input and logs stay clean.
 - `bun install` runs only with `--install` after a successful create.
 
 ## Lint and verification

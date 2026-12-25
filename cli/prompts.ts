@@ -1,7 +1,7 @@
 import { createInterface } from "node:readline/promises";
 import { stdin, stdout } from "node:process";
 import type { DesignMode, Layer, Recipe } from "./types.ts";
-import { LAYERS } from "./args.ts";
+import { selectMany, selectOption, type SelectOption } from "./menu.ts";
 
 export interface PromptAnswers {
   name: string;
@@ -19,6 +19,32 @@ interface PromptDefaults {
   design: DesignMode;
 }
 
+const RECIPE_OPTIONS: readonly SelectOption<Recipe>[] = [
+  {
+    value: "compact",
+    label: "compact",
+    description: "Root web app + server/ + packages/*",
+  },
+  {
+    value: "split",
+    label: "split",
+    description: "apps/web + apps/server + packages/*",
+  },
+];
+
+const LAYER_OPTIONS: readonly SelectOption<Layer>[] = [
+  { value: "web", label: "web", description: "React + Vite frontend" },
+  { value: "api", label: "api", description: "Elysia API server" },
+  { value: "db", label: "db", description: "Drizzle + SQLite persistence (requires api)" },
+  { value: "wasm", label: "wasm", description: "Rust/WASM workspace" },
+  { value: "hp-utils", label: "hp-utils", description: "Local @hullperse/hp_utils starter package" },
+];
+
+const DESIGN_OPTIONS: readonly SelectOption<DesignMode>[] = [
+  { value: "neutral", label: "neutral", description: "Neutral starter visual baseline" },
+  { value: "existing", label: "existing", description: "Preserve an existing visual language" },
+];
+
 async function ask(question: string): Promise<string> {
   const rl = createInterface({ input: stdin, output: stdout });
   try {
@@ -28,42 +54,42 @@ async function ask(question: string): Promise<string> {
   }
 }
 
-function parseList(value: string, fallback: Layer[]): Layer[] {
-  if (!value) return fallback;
-  const items = value
-    .split(",")
-    .map((item) => item.trim())
-    .filter(Boolean);
-  const invalid = items.filter((item) => !LAYERS.includes(item as Layer));
-  if (invalid.length > 0 || items.length === 0) {
-    throw new Error(`Unknown layer: ${invalid.join(", ") || value}`);
+function validateLayers(recipe: Recipe, layers: readonly Layer[]): string | null {
+  if (layers.length === 0) return "Select at least one layer.";
+  if (recipe === "compact" && !layers.includes("web")) {
+    return "Compact requires web. Select web or use split.";
   }
-  return items as Layer[];
+  if (layers.includes("db") && !layers.includes("api")) {
+    return "The db layer requires api.";
+  }
+  return null;
 }
 
 export async function promptOptions(defaults: PromptDefaults, showDesign: boolean): Promise<PromptAnswers> {
-  const name = (await ask(`Project name [${defaults.name}]: `)) || defaults.name;
-  const description = (await ask(`Description [${defaults.description}]: `)) || defaults.description;
-  const recipeInput = await ask(`Recipe compact|split [${defaults.recipe}]: `);
-  const recipe = (recipeInput || defaults.recipe) as Recipe;
-  if (recipe !== "compact" && recipe !== "split") throw new Error("Recipe must be compact or split");
-  const layers = parseList(
-    await ask(`Layers (${LAYERS.join(", ")}) [${defaults.layers.join(", ")}]: `),
-    defaults.layers,
-  );
-  if (recipe === "compact" && !layers.includes("web")) {
-    throw new Error("The compact recipe requires the web layer. Use split for API-only projects.");
-  }
-  if (layers.includes("db") && !layers.includes("api")) {
-    throw new Error("The db layer requires the api layer.");
-  }
+  const name = (await ask(`? Project name [${defaults.name}]: `)) || defaults.name;
+  const description = (await ask(`? Description [${defaults.description}]: `)) || defaults.description;
+
+  const recipe = await selectOption({
+    message: "Recipe",
+    options: RECIPE_OPTIONS,
+    initialValue: defaults.recipe,
+  });
+
+  const layers = await selectMany({
+    message: "Layers",
+    options: LAYER_OPTIONS,
+    initialValues: defaults.layers,
+    validate: (values) => validateLayers(recipe, values),
+  });
+
   let design = defaults.design;
   if (showDesign && layers.includes("web")) {
-    const designInput = await ask(`Design mode neutral|existing [${defaults.design}]: `);
-    design = (designInput || defaults.design) as DesignMode;
-    if (design !== "neutral" && design !== "existing") {
-      throw new Error("Design mode must be neutral or existing");
-    }
+    design = await selectOption({
+      message: "Design mode",
+      options: DESIGN_OPTIONS,
+      initialValue: defaults.design,
+    });
   }
+
   return { name, description, recipe, layers, design };
 }

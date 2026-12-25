@@ -34,7 +34,14 @@ bunx @hullperse/hp-docs init
 bunx @hullperse/hp-docs init --dry-run --json
 ```
 
-From this repository the same CLI runs as `bun cli/index.ts ...`.
+From this repository the same CLI runs as `bun cli/index.ts ...`, or directly from GitHub before npm publication:
+
+```bash
+bunx github:HullPerse/hp_docs create my-app --recipe compact --layers web,api --yes
+bunx github:HullPerse/hp_docs init --dry-run --json
+```
+
+Run `create` or `init` interactively in a terminal without flags (or add `--interactive` to combine menus with flags). Name and description are text prompts with Enter accepting the default; recipe, layers and design mode are selectable lists: Up/Down to move, Space to toggle layers, Enter to confirm, Ctrl+C to cancel.
 
 Useful options:
 
@@ -46,7 +53,7 @@ Useful options:
 | `--design neutral\|existing` | Visual baseline for web projects. |
 | `--performance` | Generate `PERFORMANCE.md` even without the `wasm` layer. |
 | `--yes` | Accept defaults, no prompts. |
-| `--interactive` | Ask even when flags are present. |
+| `--interactive` | Ask even when flags are present. Recipe, layers and design use arrow-key menus: Up/Down move, Space toggles layers, Enter confirms, Ctrl+C cancels without writing. |
 | `--dry-run` | Print planned files, conflicts and manual steps without writing. |
 | `--json` | Machine-readable report for agents and scripts. |
 | `--force` | Overwrite conflicting files. Never use without explicit approval. |

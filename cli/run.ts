@@ -25,7 +25,7 @@ Options:
   --design neutral|existing        Visual baseline for web projects
   --performance                    Generate PERFORMANCE.md even without wasm
   --yes, -y                        Accept defaults without prompting
-  --interactive                    Ask questions even when flags are present
+  --interactive                    Ask questions even when flags are present (arrow-key menus)
   --dry-run                        Show the plan without writing files
   --json                           Print a machine-readable report
   --force                          Overwrite conflicting files

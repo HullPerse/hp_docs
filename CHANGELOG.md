@@ -14,6 +14,7 @@ All notable changes to the documentation template and skills. Keep a Changelog f
 ### Added
 
 - Bun CLI package `@hullperse/hp-docs` with `create` and `init`, compact and split layouts, optional web/API/database/WASM/hp-utils layers, interactive and flag-driven flows, `--dry-run`, `--json`, `--force`, `--install`.
+- Interactive arrow-key menus for recipe, layers and design mode: Space toggles layers with validation in place, Enter confirms and Ctrl+C cancels without writing.
 - Canonical template tree under `templates/`; skills contain prompts only and invoke the CLI.
 - Copied HullPerse lint preset in `templates/rules/` (oxlint, react-doctor, query, shadcn, stylistic and custom project plugin) with layout-aware options.
 - Generated minimal runnable starters: React + TanStack Router/Query + Tailwind, Elysia API, optional Drizzle/SQLite schema, optional Rust workspace, optional local `@hullperse/hp_utils` starter package.
