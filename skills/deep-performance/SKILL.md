@@ -34,6 +34,18 @@ Run only the modes the scope needs. Skip a mode with a one-line reason.
 5. **verify** - repeat measurements (median of at least three), correctness tests, regression suite, trade-off note. A claim without a repeat run is a hypothesis, not a result.
 6. **retention** - what stays alive over time: repeated cycles and soak runs, heap snapshots, retained-object diffs, live handle and listener counts, cache growth. Separate expected allocator caching and GC lag from real growth; every leak finding names the retention path and the measurement behind it.
 
+## Measurement boundaries
+
+Define the user action, start and end points, and cache state before measuring.
+Measure adjacent steps where the change can move work: cold launch and first
+use, HMR and state preservation, or a cold page and a return visit after a
+deploy. Include one relevant adverse condition when it can change the result.
+For CI, measure elapsed job time including setup and cache transfers.
+
+Try build flags separately. For chunk or cache changes, measure transferred
+bytes under production cache headers as well as cold load. Keep experimental
+flags tied to the project and version that showed a repeatable gain.
+
 ## Finding classes
 
 Every finding is labeled so the user sees what is proven:

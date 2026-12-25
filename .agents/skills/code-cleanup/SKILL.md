@@ -131,9 +131,10 @@ Rules for this migration:
 
 - Dead code: remove unreachable branches, unused locals, write-only state, and
   unused interfaces, empty extension points, or unused type aliases with no
-  consumer. Prove reachability first; delete exports only when no consumer and
-  no dynamic import references them, or ask. "No consumer" is mechanical;
-  "used but over-engineered" is `ponytail` judgement, not cleanup.
+  consumer. Before removing shared code, look for a consumer or a contract that
+  still needs it. Follow package exports, CLI entry points, configs, scripts,
+  dynamic imports and generated output where applicable. If external use is
+  plausible and cannot be verified, keep it and report the gap.
 - Unused dependencies: a package is removable only when no import, config, or
   script uses it. Check the lockfile and the framework's own config.
 - Semantic duplicates: two copies of one fact or one concept are a defect -

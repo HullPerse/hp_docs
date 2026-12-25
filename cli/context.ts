@@ -118,7 +118,7 @@ function commandsTable(ctx: ProjectContext): string {
       rows.push(["`bun run dev:frontend`", "Frontend development server only."]);
       rows.push(["`bun run build`", "TypeScript project check and frontend production build."]);
     } else {
-      rows.push(["`bun run build`", "Build selected workspaces."]);
+      rows.push(["`bun run build`", "TypeScript project check and build for selected workspaces."]);
     }
     if (ctx.layers.has("api")) {
       rows.push(["`bun run dev:server`", "API server with watch mode."]);
@@ -146,10 +146,9 @@ function testingCommands(ctx: ProjectContext): string {
   }
   const rows: string[][] = [];
   rows.push(["Lint", "`bun run lint`"]);
-  rows.push(["TypeScript", "`bun check --no-script -b`"]);
-  if (ctx.layers.has("web") || ctx.layers.has("api")) {
-    rows.push(["Build", "`bun run build`" + (ctx.layers.has("api") ? " and `bun run build:server`" : "")]);
-  }
+  rows.push(["TypeScript only", "`bun run check` when skipping the build"]);
+  const serverBuild = ctx.recipe === "compact" && ctx.layers.has("api") ? " and `bun run build:server`" : "";
+  rows.push(["Build", "`bun run build`" + serverBuild + " (includes the TypeScript project check)"]);
   if (ctx.layers.has("web")) {
     rows.push(["Browser", "Use browser tools for changed UI and interaction paths at relevant sizes."]);
   }

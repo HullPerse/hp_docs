@@ -37,6 +37,8 @@ Options: `--recipe compact|split`, `--layers web,api,db,wasm,hp-utils`, `--name`
 
 Rules: `compact` requires `web`; `db` requires `api`. `init` adds only docs, lint and skills and does not edit source or configs. Existing files with different content block writes unless `--force` is passed.
 
+For a v1 project, treat v2 as a manual documentation migration. Check stack compatibility with `init --dry-run --json`, then use a matching temporary scaffold as a reference. Carry over project decisions, real verification commands and runtime boundaries. Resolve file conflicts individually before editing the project.
+
 ## Skills
 
 ```bash
@@ -53,9 +55,10 @@ Installs 13 skills into `.agents/skills/`: `hp-docs`, `docs-init`, `docs-onboard
 bun install
 bun dev
 bun run lint
-bun check --no-script -b
 bun run build
 ```
+
+The build includes the TypeScript project check. Use `bun run check` for a standalone check when skipping the build.
 
 No new tests by default; server tests only with explicit approval.
 
