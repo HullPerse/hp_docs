@@ -316,6 +316,7 @@ export function buildScaffoldFiles(ctx: ProjectContext): PlannedFile[] {
   const add = (path: string, content: string) => files.push({ path, content });
 
   add(".gitignore", readTemplate("scaffold/common/gitignore", vars));
+  add(".zed/settings.json", readTemplate("scaffold/common/zed/settings.json", vars));
   add("bunfig.toml", readTemplate("scaffold/common/bunfig.toml", vars));
   add("README.md", readme(ctx));
 

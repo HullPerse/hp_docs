@@ -69,6 +69,7 @@ try {
   check(existsSync(join(compact.dir, ".docs/DEVELOPMENT.md")), "DEVELOPMENT.md exists");
   check(existsSync(join(compact.dir, ".docs/DECISIONS.md")), "DECISIONS.md exists");
   check(existsSync(join(compact.dir, "scripts/lint/lint.config.ts")), "compact lint config exists");
+  check(existsSync(join(compact.dir, ".zed/settings.json")), "compact editor config exists");
   check(existsSync(join(compact.dir, "packages/hp-utils/src/attempt/attempt.ts")), "hp-utils starter exists");
   check(existsSync(join(compact.dir, ".agents/skills/hp-docs/SKILL.md")), "hp-docs skill installed");
   check(!existsSync(join(compact.dir, ".agents/skills/scandinavian-design")), "scandinavian-design is excluded");
@@ -88,6 +89,7 @@ try {
   check(existsSync(join(split.dir, "apps/server/src/app.server.ts")), "split server entry exists");
   check(existsSync(join(split.dir, "packages/shared/src/health.schema.ts")), "shared package exists");
   check(existsSync(join(split.dir, "tooling/lint/lint.config.ts")), "split lint config exists");
+  check(existsSync(join(split.dir, ".zed/settings.json")), "split editor config exists");
   check(existsSync(join(split.dir, "wasm/Cargo.toml")), "wasm workspace exists");
   check(existsSync(join(split.dir, ".docs/PERFORMANCE.md")), "wasm enables PERFORMANCE.md");
   check(noTemplateLeaks(split.dir), "no unresolved template tags in split fixture");

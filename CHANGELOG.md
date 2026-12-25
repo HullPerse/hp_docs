@@ -18,6 +18,7 @@ All notable changes to the documentation template and skills. Keep a Changelog f
 - Canonical template tree under `templates/`; skills contain prompts only and invoke the CLI.
 - Copied HullPerse lint preset in `templates/rules/` (oxlint, react-doctor, query, shadcn, stylistic and custom project plugin) with layout-aware options.
 - Generated minimal runnable starters: React + TanStack Router/Query + Tailwind, Elysia API, optional Drizzle/SQLite schema, optional Rust workspace, optional local `@hullperse/hp_utils` starter package.
+- `.zed/settings.json` editor setup with Oxlint and Oxfmt for generated projects.
 - Verification scripts: `scripts/sync-skills.ts`, `scripts/verify.ts`; CI runs typecheck, skill checks, mirror freshness and smoke generation.
 
 ### Removed
